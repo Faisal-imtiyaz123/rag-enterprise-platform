@@ -5,3 +5,6 @@ node_modules/
 dist/
 .idea/
 *.iml
+.env
+.env.*
+application-local.properties
