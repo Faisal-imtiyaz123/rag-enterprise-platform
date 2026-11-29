@@ -4,7 +4,6 @@ import {
   ShieldCheck, 
   FileText, 
   Upload, 
-  Terminal, 
   Search, 
   AlertTriangle, 
   CheckCircle2, 
@@ -19,7 +18,7 @@ import { RagResponse, DocumentItem, AuditLogItem } from './types';
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 
 export const App: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'chat' | 'admin' | 'audit' | 'cli'>('chat');
+  const [activeTab, setActiveTab] = useState<'chat' | 'admin' | 'audit'>('chat');
   
   // Chat state
   const [query, setQuery] = useState('');
@@ -283,26 +282,6 @@ export const App: React.FC = () => {
           >
             <ShieldCheck size={18} />
             Security & Audit
-          </button>
-
-          <button
-            onClick={() => setActiveTab('cli')}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px',
-              padding: '12px 16px',
-              borderRadius: '10px',
-              border: 'none',
-              backgroundColor: activeTab === 'cli' ? '#1e293b' : 'transparent',
-              color: activeTab === 'cli' ? '#38bdf8' : '#94a3b8',
-              fontWeight: 600,
-              fontSize: '14px',
-              textAlign: 'left'
-            }}
-          >
-            <Terminal size={18} />
-            Terminal CLI Tool
           </button>
         </div>
 
@@ -820,33 +799,6 @@ export const App: React.FC = () => {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </div>
-        )}
-
-        {/* ========================================================= */}
-        {/* VIEW 4: TERMINAL TOOL (CLI) */}
-        {/* ========================================================= */}
-        {activeTab === 'cli' && (
-          <div style={{ padding: '32px', overflowY: 'auto', height: '100%' }}>
-            <h2 style={{ fontSize: '20px', fontWeight: 700, margin: '0 0 4px 0' }}>Interactive Terminal CLI Tool</h2>
-            <span style={{ fontSize: '13px', color: '#94a3b8' }}>Use the RAG platform directly from your shell or bash scripts</span>
-
-            <div style={{
-              backgroundColor: '#0f172a',
-              border: '1px solid #334155',
-              borderRadius: '12px',
-              padding: '20px',
-              marginTop: '20px',
-              fontFamily: 'JetBrains Mono, monospace',
-              fontSize: '13px'
-            }}>
-              <div style={{ color: '#10b981', marginBottom: '12px' }}># Option 1: Direct Python CLI wrapper (Instant execution)</div>
-              <div style={{ color: '#f8fafc', marginBottom: '6px' }}>./cli/rag ask "What is the corporate security policy?"</div>
-              <div style={{ color: '#f8fafc', marginBottom: '20px' }}>./cli/rag docs</div>
-
-              <div style={{ color: '#10b981', marginBottom: '12px' }}># Option 2: Java Spring CLI Shell</div>
-              <div style={{ color: '#f8fafc', marginBottom: '6px' }}>java -cp backend/target/rag-enterprise-backend-1.0.0.jar com.rag.enterprise.cli.RagCliTool</div>
             </div>
           </div>
         )}
