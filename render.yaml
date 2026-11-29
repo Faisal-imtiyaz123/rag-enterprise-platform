@@ -1,15 +1,12 @@
 services:
   - type: web
     name: rag-enterprise-backend
-    runtime: java
-    rootDir: backend
-    buildCommand: ./mvnw clean package -DskipTests
-    startCommand: java -Dserver.port=$PORT -XX:MaxRAMPercentage=75.0 -jar target/rag-enterprise-backend-1.0.0.jar
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: backend
     plan: free
     region: oregon
     envVars:
-      - key: JAVA_VERSION
-        value: 17
       - key: GEMINI_API_KEY
         sync: false
       - key: RAG_ADMIN_API_KEY
