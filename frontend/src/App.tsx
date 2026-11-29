@@ -16,6 +16,8 @@ import {
 } from 'lucide-react';
 import { RagResponse, DocumentItem, AuditLogItem } from './types';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
+
 export const App: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'chat' | 'admin' | 'audit' | 'cli'>('chat');
   
@@ -52,7 +54,7 @@ export const App: React.FC = () => {
 
   const fetchDocuments = async () => {
     try {
-      const res = await fetch('/api/documents');
+      const res = await fetch(`${API_BASE_URL}/api/documents`);
       if (res.ok) {
         const data = await res.json();
         setDocuments(data);
@@ -64,7 +66,7 @@ export const App: React.FC = () => {
 
   const fetchAuditLogs = async () => {
     try {
-      const res = await fetch('/api/admin/audit-logs', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/audit-logs`, {
         headers: { 'X-Admin-Key': adminKey }
       });
       if (res.ok) {
@@ -85,7 +87,7 @@ export const App: React.FC = () => {
     setQuery('');
 
     try {
-      const res = await fetch('/api/query', {
+      const res = await fetch(`${API_BASE_URL}/api/query`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: userPrompt, topK: 4, userRole: 'USER' })
@@ -120,7 +122,7 @@ export const App: React.FC = () => {
     formData.append('uploadedBy', 'admin');
 
     try {
-      const res = await fetch('/api/admin/upload', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/upload`, {
         method: 'POST',
         headers: { 'X-Admin-Key': adminKey },
         body: formData
@@ -147,7 +149,7 @@ export const App: React.FC = () => {
 
     setUploadLoading(true);
     try {
-      const res = await fetch('/api/admin/ingest-text', {
+      const res = await fetch(`${API_BASE_URL}/api/admin/ingest-text`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -176,7 +178,7 @@ export const App: React.FC = () => {
   const handleDeleteDocument = async (id: number) => {
     if (!confirm('Are you sure you want to delete this document from the knowledge base?')) return;
     try {
-      const res = await fetch(`/api/admin/documents/${id}`, {
+      const res = await fetch(`${API_BASE_URL}/api/admin/documents/${id}`, {
         method: 'DELETE',
         headers: { 'X-Admin-Key': adminKey }
       });
